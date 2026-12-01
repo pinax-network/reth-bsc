@@ -7,6 +7,19 @@ This changelog covers Firehose-specific changes only. For upstream changes, see 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## v0.1.4-hotfix-fh3.1-1
+
+### Fixed
+
+- Fixed the Firehose last irreversible block (LIB) running ahead of the real finalized head while
+  the node catches up through staged sync. Blocks replayed by the pipeline Execution stage now
+  advertise the node's finalized head as LIB, or the block itself when it is at or below the
+  finalized block, instead of always advertising themselves as final. The reth pin moves to
+  `streamingfast/reth` `bnb-v0.1.4-fh3.1-1`, which brings the fix
+  ([streamingfast/reth#114](https://github.com/streamingfast/reth/pull/114), port of
+  [streamingfast/reth#110](https://github.com/streamingfast/reth/pull/110)). Live sync is
+  unaffected, as the forkchoice updates already carry a real finalized hash.
+
 ## v0.1.4-hotfix-fh3.1
 
 ### Fixed
