@@ -7,6 +7,15 @@ This changelog covers Firehose-specific changes only. For upstream changes, see 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## v1.0.1-fh3.1
+
+### Changed
+
+- Merged upstream `v1.0.1`, which adds the Hooke hardfork (BEP-736): ML-DSA-65 (`0x71`) and
+  SLH-DSA-SHA2-128s (`0x72`) signature verification precompiles. Hooke activates on Chapel at
+  2026-12-21 06:30 UTC and is not scheduled on mainnet. Calls to the new precompiles are traced
+  like any other precompile call; the Firehose block model does not change.
+
 ## v1.0.0-fh3.1-2
 
 ### Fixed
