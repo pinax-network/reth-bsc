@@ -4,8 +4,26 @@ Every hardfork reth-bsc defines, its status on the clusters we serve, and what i
 Firehose block. Statuses come from `src/hardforks/bsc.rs` and were cross-checked against
 bnb-chain/bsc `params/config.go` at the same release.
 
-Last checked: 2026-12-09, reth-bsc `v1.0.0`. The fork list and every timestamp are unchanged from
-`v0.1.4-hotfix`, which was cross-checked against bsc `v1.8.2`; `v1.0.0` defines no new fork.
+Last checked: 2026-12-17, reth-bsc `v1.0.1`, cross-checked against bsc `v1.8.3`. `v1.0.1` adds
+Hooke; every other fork and timestamp is unchanged from `v1.0.0`.
+
+## Hooke (BEP-736)
+
+| Cluster | Status |
+|---|---|
+| mainnet | not scheduled (no timestamp in reth-bsc `v1.0.1` or bsc `v1.8.3`) |
+| chapel | timestamp `1797834600` (2026-12-21 06:30:00 UTC), scheduled |
+
+Hooke activates only when Jenner is set and strictly earlier (`is_hooke_active_at_timestamp`, same
+rule as go-bsc `IsHooke`). It maps to `SpecId::OSAKA`, like Jenner, and has no system-contract
+upgrade.
+
+| Change | Effect on the Firehose block |
+|---|---|
+| ML-DSA-65 signature verification precompile at `0x71`, 9,000 gas | Stateless: reads its input and returns a 32-byte word (`1` valid, `0` invalid). A call to it is traced like any other precompile call, with its input, output and gas; no storage, code, balance or log change. Before Hooke, `0x71` is a plain account, so a call to it in an older block stays a call to an empty account. |
+| SLH-DSA-SHA2-128s signature verification precompile at `0x72`, 30,000 gas | Same as `0x71`. |
+| `0x71` and `0x72` are warm from the start of each transaction (EIP-2929 precompile set) | Gas only: an access to either address costs 100 instead of 2,600. |
+| `eth_config` lists the two precompiles and the next fork | RPC only. |
 
 ## Jenner (BEP-718)
 
